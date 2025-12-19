@@ -3,11 +3,11 @@ package Object.Abstract;
 import Enums.Ending;
 import Enums.Property;
 
+
 public abstract class Object {
     public String name;
     public Property property;
     public Ending end;
-    public String flag;
 
     public void meet(Object o1, Object o2, String text){
         switch (property.getPROP()){
