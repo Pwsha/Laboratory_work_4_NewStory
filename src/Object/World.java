@@ -1,8 +1,11 @@
 package Object;
 
+import Enums.Property;
 import Enums.TypeWorld;
 import Records.WorldData;
 import Interface.WorldProperty;
+
+import java.util.Objects;
 
 public class World implements WorldProperty{
     private WorldData data;
@@ -53,5 +56,45 @@ public class World implements WorldProperty{
                 data.name(), data.type(), data.calmness()
         );
         System.out.print("*Cпокойствие " + data.name() + " = " + data.calmness() + "*");
+    }
+
+    public void showName(){
+        this.data = new WorldData(
+                data.name(), data.type(), data.calmness()
+        );
+        System.out.print("(" + data.type() + " " + data.name() + ")");
+    }
+
+//    public boolean endingWorld(World p1){
+//        this.data = new WorldData(
+//                data.name(), data.type(), data.calmness()
+//        );
+//        return p1.
+//    }
+
+    // Геттеры
+    public WorldData getData() { return data; }
+    public String getName() { return data.name(); }
+    public int GetCalm() { return data.calmness(); }
+
+    @Override
+    public boolean equals(Object obj) {
+        if (this == obj) return true;
+        if (obj == null || getClass() != obj.getClass()) return false;
+        World world = (World) obj;
+        return Objects.equals(data, world.data);
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hash(data);
+    }
+
+    @Override
+    public String toString() {
+        return String.format(
+                "Мир [%s] | Тип: %s | Спокойствие: %d",
+                data.name(), data.type(), data.calmness()
+        );
     }
 }

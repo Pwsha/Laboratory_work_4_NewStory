@@ -14,11 +14,7 @@ public final class Hero extends Object implements AliveNames {
     }
 
     protected void getProp(){
-        boolean flag = false;
         this.property = Property.getrandomProp();
-        if (this.property == Property.Happy){
-            flag = true;
-        }
     }
 
     @Override
@@ -41,6 +37,7 @@ public final class Hero extends Object implements AliveNames {
                 java.util.Objects.equals(property, hero.property);
     }
 
+
     @Override
     public int hashCode() {
         return java.util.Objects.hash(name, property);
@@ -50,5 +47,9 @@ public final class Hero extends Object implements AliveNames {
     public String toString() {
         return String.format("Hero{name='%s', property=%s}",
                 name, property);
+    }
+
+    @Override
+    public void getNameVoice() {
     }
 }

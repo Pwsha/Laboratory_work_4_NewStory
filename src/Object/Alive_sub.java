@@ -46,4 +46,8 @@ public class Alive_sub extends Object implements AliveNames {
     @Override
     protected void getName() {
     }
+
+    @Override
+    public void getNameVoice() {
+    }
 }
