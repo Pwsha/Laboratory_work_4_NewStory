@@ -14,7 +14,7 @@ public final class Hero extends Object implements AliveNames {
     }
 
     protected void getProp(){
-        this.property = Property.getrandomProp();
+        this.property = Property.getRandomProp();
     }
 
     @Override
@@ -47,6 +47,11 @@ public final class Hero extends Object implements AliveNames {
     public String toString() {
         return String.format("Hero{name='%s', property=%s}",
                 name, property);
+    }
+
+    @Override
+    protected void getDisaster() {
+
     }
 
     @Override

@@ -1,24 +1,18 @@
 package Object;
 
-import Enums.Property;
-import Enums.TypeWorld;
+import Object.Abstract.Places;
 import Records.WorldData;
 import Interface.WorldProperty;
 
 import java.util.Objects;
 
-public class World implements WorldProperty{
+public final class World extends Places implements WorldProperty{
     private WorldData data;
-    public TypeWorld.WorldRecap rep;
-
 
     public World(){
         this.data = WorldData.createRandom();
     }
 
-    public World(WorldData data){
-        this.data = data;
-    }
 
     public void getCalm(){
         this.data = new WorldData(
@@ -27,7 +21,7 @@ public class World implements WorldProperty{
         System.out.print("*В начале " + data.type() + " " + data.name() + " имеет спокойствие " + data.calmness() + "*");
     }
 
-    public void getnewCalm(){
+    public void getNewCalm(){
         int calm = (int) (-2 + (Math.random() * 4));
         this.data = new WorldData(
                 data.name(), data.type(), data.calmness()+calm
@@ -65,17 +59,45 @@ public class World implements WorldProperty{
         System.out.print("(" + data.type() + " " + data.name() + ")");
     }
 
-//    public boolean endingWorld(World p1){
-//        this.data = new WorldData(
-//                data.name(), data.type(), data.calmness()
-//        );
-//        return p1.
-//    }
+    public void worldAgony(){
+        int calm = -100;
+        this.data = new WorldData(
+                data.name(), data.type(), data.calmness() + calm
+        );
+        System.out.print("*" + data.type() + " " + data.name() + " пришёл в ярость*");
+    }
 
-    // Геттеры
-    public WorldData getData() { return data; }
-    public String getName() { return data.name(); }
-    public int GetCalm() { return data.calmness(); }
+    public void broke(){
+        this.data = new WorldData(
+                data.name(), data.type(), data.calmness()
+        );
+        System.out.print("*" + data.type() + " " + data.name() + " ломается на глазах*");
+    }
+
+    public void happy(){
+        this.data = new WorldData(
+                data.name(), data.type(), data.calmness()
+        );
+        System.out.print("*" + data.type() + " " + data.name() + " переполнен счастьем*");
+    }
+
+    public int worldCalm(){
+        this.data = new WorldData(
+                data.name(), data.type(), data.calmness()
+        );
+        return data.calmness();
+    }
+
+    // Проверка на спокойствие
+    public int endingWorld(World p1){
+        if (p1.worldCalm() >= 9){
+            return 2;
+        } else if (p1.worldCalm() <= 6) {
+            return 1;
+        }else {
+            return 0;
+        }
+    }
 
     @Override
     public boolean equals(Object obj) {

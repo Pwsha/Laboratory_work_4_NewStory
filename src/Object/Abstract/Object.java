@@ -1,6 +1,5 @@
 package Object.Abstract;
 
-import Enums.Ending;
 import Enums.Property;
 import Exceptions.DoNotWrongTextException;
 
@@ -9,8 +8,8 @@ public abstract class Object {
     public String name;
     public Property property;
     public String message = "";
-    public Ending end;
 
+    // Общая история
     public void meet(Object o1, Object o2, String text){
         switch (property.getPROP()){
             case "Ugli" -> System.out.print(o1.name + " с презрением встретил " + o2.name + text);
@@ -84,7 +83,7 @@ public abstract class Object {
     }
 
 
-    // вариант 2
+    // вариант 3
     public void notHelp(String text){
         switch (property.getPROP()){
             case "Ugli" -> System.out.print(this.name + " " + text + " злостно не помогать ");
@@ -94,15 +93,15 @@ public abstract class Object {
 
     public void notReturn(Object o2, String text){
         switch (property.getPROP()){
-            case "Ugli" -> System.out.print(text + "никогда не возвращаться к " + o2.name);
+            case "Ugli" -> System.out.print(text + " никогда не возвращаться к " + o2.name);
             case "Normal" -> System.out.print(text +" не возвращаться к " + o2.name);
         }
     }
 
     public void goAway(String text){
         switch (property.getPROP()){
-            case "Ugli" -> System.out.print(this.name + " быстро убегает" + " " + text);
-            case "Normal" -> System.out.print(this.name + " бежит" + " " + text);
+            case "Ugli" -> System.out.print(this.name + " быстро убегает " + text);
+            case "Normal" -> System.out.print(this.name + " бежит " + text);
         }
     }
 
@@ -110,10 +109,11 @@ public abstract class Object {
         switch (property.getPROP()){
             case "Ugli" -> System.out.print(this.name + " внезапно понял" + text);
             case "Normal" -> System.out.print(this.name + " понял" + text);
+            case "Happy" -> System.out.print(this.name + " радостно понял" + text);
         }
     }
 
-    //вариант 1
+    //вариант 2
     public void build(Object o1, Object o2, String text){
         System.out.print(o1.name + " строит дом " + text + " " + o2.name);
     }
@@ -126,10 +126,38 @@ public abstract class Object {
         System.out.print(this.name + " остаётся " + text);
     }
 
+    // вариант 1
+    public void notFree(String text){
+        switch (property.getPROP()){
+            case "Ugli" -> System.out.print(this.name + " справедливо заключён в тюрьме " + text);
+            case "Normal" -> System.out.print(this.name + " заключён в тюрьме " + text);
+            case "Happy" -> System.out.print(this.name + " не справедливо заключён в тюрьме " + text);
+        }
+    }
+
+    // вариант 4
+    public void canReturn(Object o1, Object o2, Object o3, String text){
+        switch (property.getPROP()){
+            case "Ugli" -> System.out.print(o1.name + " не заслуженно может возвращаться к " + o2.name +" и " + o3.name + " " + text);
+            case "Normal" -> System.out.print(o1.name + " может возвращаться к " + o2.name +" и " + o3.name + " " + text);
+            case "Happy" -> System.out.print(o1.name + " заслуженно может возвращаться к " + o2.name +" и " + o3.name + " " + text);
+        }
+    }
+
+    // Общее
+    public void begin(String text){
+        System.out.print(text + " произошёл " + this.name);
+    }
+
+    public void hit(Object o1, Object o2,String text){
+        System.out.print(o1.name + " " + text + " обрушивает землю под " + o2.name);
+    }
+
     public boolean endingHero(Object o1){
         return o1.property == Property.Happy;
     }
 
+    // Исключение
     public void getMessage(String note) throws DoNotWrongTextException {
         if(note == " "){
             throw new DoNotWrongTextException();
@@ -137,6 +165,11 @@ public abstract class Object {
         System.out.print(this.message + note + " ");
         this.message = "";
     }
+
+    //Абстрактные классы
+    protected abstract void getDisaster();
+
+    public abstract void getNameVoice();
 
     protected abstract void getType();
 

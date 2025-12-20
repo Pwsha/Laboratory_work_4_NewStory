@@ -12,7 +12,7 @@ public enum Property {
         this.PROPERTY = prop;
     }
 
-    public static Property getrandomProp(){
+    public static Property getRandomProp(){
         return VALUES[RANDOM.nextInt(VALUES.length)];
     }
 

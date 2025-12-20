@@ -39,4 +39,8 @@ public final class BackstageVoice extends Object implements AliveNames {
     @Override
     protected void getName() {
     }
+
+    @Override
+    protected void getDisaster() {
+    }
 }

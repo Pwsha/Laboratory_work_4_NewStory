@@ -6,14 +6,14 @@ import Object.Abstract.Object;
 
 import java.util.Random;
 
-public class Alive_sub extends Object implements AliveNames {
+public final class Alive_sub extends Object implements AliveNames {
     public Alive_sub(){
         getType();
         getProp();
     }
 
     protected void getProp(){
-        this.property = Property.getrandomProp();
+        this.property = Property.getRandomProp();
     }
 
     @Override
@@ -27,9 +27,9 @@ public class Alive_sub extends Object implements AliveNames {
     public boolean equals(java.lang.Object obj) {
         if (this == obj) return true;
         if (obj == null || getClass() != obj.getClass()) return false;
-        Hero hero = (Hero) obj;
-        return name == hero.name &&
-                java.util.Objects.equals(property, hero.property);
+        Alive_sub traveller = (Alive_sub) obj;
+        return name == traveller.name &&
+                java.util.Objects.equals(property, traveller.property);
     }
 
     @Override
@@ -45,6 +45,10 @@ public class Alive_sub extends Object implements AliveNames {
 
     @Override
     protected void getName() {
+    }
+
+    @Override
+    protected void getDisaster() {
     }
 
     @Override
