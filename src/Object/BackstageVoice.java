@@ -33,6 +33,25 @@ public final class BackstageVoice extends Object implements AliveNames {
     }
 
     @Override
+    public boolean equals(java.lang.Object obj) {
+        if (this == obj) return true;
+        if (obj == null || getClass() != obj.getClass()) return false;
+        BackstageVoice voice = (BackstageVoice) obj;
+        return name == voice.name;
+    }
+
+    @Override
+    public int hashCode() {
+        return java.util.Objects.hash(name);
+    }
+
+    @Override
+    public String toString() {
+        return String.format("Voice{name='%s'}",
+                name);
+    }
+
+    @Override
     protected void getType() {
     }
 

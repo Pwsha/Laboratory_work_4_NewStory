@@ -10,5 +10,4 @@ public interface WorldProperty {
     void broke();
     void happy();
     int worldCalm();
-
 }

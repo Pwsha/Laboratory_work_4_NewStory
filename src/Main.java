@@ -146,14 +146,14 @@ public class Main{
             System.out.println();
             voice.getEnding(Ending.Good);
         }
-//        System.out.println();
-//        // Демонстрация работы исключения
-//        System.out.println("\n=== Демонстрация обработки исключения ===");
-//        try {
-//            voice.getMessage(" ");
-//        } catch (DoNotWrongTextException err) {
-//            System.out.println("Обработано исключение: " + err.getMessage());
-//            System.out.println("Попытка ничего не написать исключена.");
-//        }
+        System.out.println();
+        // Демонстрация работы исключения
+        System.out.println("\n=== Демонстрация обработки исключения ===");
+        try {
+            voice.getMessage(" ");
+        } catch (DoNotWrongTextException err) {
+            System.out.println("Обработано исключение: " + err.getMessage());
+            System.out.println("Попытка ничего не написать исключена.");
+        }
     }
 }

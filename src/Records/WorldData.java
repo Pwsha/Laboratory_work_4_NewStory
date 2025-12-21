@@ -14,7 +14,6 @@ public record WorldData(
                 "Мир 'Далёкие дали'",
                 "Мир загадка"
         };
-
         return new WorldData(
                 names[new java.util.Random().nextInt(names.length)],
                 TypeWorld.getRandomType(),

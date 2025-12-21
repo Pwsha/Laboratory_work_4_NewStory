@@ -119,4 +119,9 @@ public final class World extends Places implements WorldProperty{
                 data.name(), data.type(), data.calmness()
         );
     }
+
+    @Override
+    public String getName() {
+        return "";
+    }
 }

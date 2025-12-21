@@ -8,7 +8,5 @@ public abstract class Places {
     public TypeWorld type;
     private WorldData data;
 
-    public String getName() {
-        return name;
-    }
+    public abstract String getName();
 }

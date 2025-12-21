@@ -91,10 +91,10 @@ public abstract class Object {
         }
     }
 
-    public void notReturn(Object o2, String text){
+    public void notReturn(Object o1, String text){
         switch (property.getPROP()){
-            case "Ugli" -> System.out.print(text + " никогда не возвращаться к " + o2.name);
-            case "Normal" -> System.out.print(text +" не возвращаться к " + o2.name);
+            case "Ugli" -> System.out.print(text + " никогда не возвращаться к " + o1.name);
+            case "Normal" -> System.out.print(text +" не возвращаться к " + o1.name);
         }
     }
 
@@ -166,7 +166,7 @@ public abstract class Object {
         this.message = "";
     }
 
-    //Абстрактные классы
+    //Абстрактные методы
     protected abstract void getDisaster();
 
     public abstract void getNameVoice();
